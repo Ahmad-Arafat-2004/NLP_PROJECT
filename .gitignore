@@ -1,0 +1,19 @@
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+dist/
+.env
+models/
+unsloth_compiled_cache/
+MEU_Backend_Upload/
+MEU_Backend_Upload.zip
+PhAzEtWo.zip
+fix_server.py
+strip_comments.py
+backend/meu_chatbot.db
+data/
+notebooks/
+PHASE two/
+*.ipynb
+hf_cache/

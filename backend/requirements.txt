@@ -1,0 +1,44 @@
+# MEU Chatbot — Backend dependencies
+# Hardware: RTX 4060 8GB VRAM | Qwen2.5-3B-Instruct
+# Install: pip install -r requirements.txt
+
+# ── Web API ───────────────────────────────────────────────────────────────────
+fastapi
+uvicorn
+
+# ── Core ML ───────────────────────────────────────────────────────────────────
+torch>=2.5.1
+transformers>=5.5.0
+accelerate>=1.13.0
+datasets>=4.3.0
+
+# ── QLoRA fine-tuning ─────────────────────────────────────────────────────────
+unsloth>=2026.4.0
+peft>=0.19.0
+trl>=0.24.0
+bitsandbytes>=0.49.0
+
+# ── Arabic NLP ────────────────────────────────────────────────────────────────
+camel-tools>=1.5.2
+pyarabic>=0.6.15
+nltk>=3.9.1
+
+# ── PDF / text extraction ─────────────────────────────────────────────────────
+pymupdf>=1.24.0
+pypdf
+
+# ── RAG ───────────────────────────────────────────────────────────────────────
+sentence-transformers>=5.4.0
+faiss-cpu>=1.13.0
+
+# ── Evaluation ────────────────────────────────────────────────────────────────
+rouge-score>=0.1.2
+sacrebleu>=2.4.3
+
+# ── Inference UI (Gradio) ─────────────────────────────────────────────────────
+gradio>=5.0.0
+
+# ── Utilities ─────────────────────────────────────────────────────────────────
+pyyaml>=6.0.2
+numpy>=1.26.0
+tqdm>=4.67.0

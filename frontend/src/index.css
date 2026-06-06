@@ -1,0 +1,269 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #F2F2F2;
+  color: #111111;
+  font-family: 'Inter', system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: #E5E5E5; }
+::-webkit-scrollbar-thumb { background: #9B283C; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #C84B5C; }
+
+/* ── Glass — light surfaces ─────────────────────────────────── */
+.glass {
+  background: rgba(255,255,255,0.62);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(155,40,60,0.12);
+}
+
+.glass-strong {
+  background: rgba(255,255,255,0.88);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid rgba(155,40,60,0.14);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+}
+
+/* Glass for dark-red sections */
+.glass-on-dark {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.14);
+}
+
+/* ── Gradient text ───────────────────────────────────────────── */
+.gradient-text {
+  background: linear-gradient(135deg, #9B283C 0%, #C84B5C 55%, #9B283C 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* On dark-red bg, gradient is white → soft pink */
+.gradient-text-light {
+  background: linear-gradient(135deg, #FFFFFF 0%, #FFD0DA 55%, #FFFFFF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Glow text ───────────────────────────────────────────────── */
+.text-glow {
+  text-shadow: 0 0 20px rgba(155,40,60,0.55), 0 0 40px rgba(155,40,60,0.28);
+}
+
+.text-glow-white {
+  text-shadow: 0 0 20px rgba(255,255,255,0.55), 0 0 40px rgba(255,255,255,0.28);
+}
+
+/* ── Border glow ─────────────────────────────────────────────── */
+.border-glow {
+  box-shadow: 0 0 0 1px rgba(155,40,60,0.18), 0 4px 24px rgba(155,40,60,0.09);
+}
+
+.border-glow-hover:hover {
+  box-shadow: 0 0 0 1px rgba(155,40,60,0.35), 0 8px 32px rgba(155,40,60,0.15);
+  transition: all 0.3s ease;
+}
+
+/* ── Grid — subtle on light bg ───────────────────────────────── */
+.neon-grid {
+  background-image:
+    linear-gradient(rgba(155,40,60,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(155,40,60,0.05) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+/* Grid on dark-red bg */
+.neon-grid-dark {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+/* ── Cursor glow ─────────────────────────────────────────────── */
+.cursor-glow {
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(155,40,60,0.09) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  position: fixed;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+  transition: transform 0.1s ease;
+}
+
+/* ── Skeleton ────────────────────────────────────────────────── */
+.skeleton {
+  background: linear-gradient(90deg, #E2E2E2 25%, #EFEFEF 50%, #E2E2E2 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2s linear infinite;
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+/* ── Message animations ──────────────────────────────────────── */
+.message-enter {
+  animation: slideUp 0.3s ease-out forwards;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+/* ── Typing indicator ────────────────────────────────────────── */
+.typing-dot {
+  animation: typingBounce 1.4s ease-in-out infinite;
+}
+.typing-dot:nth-child(1) { animation-delay: 0s;   }
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typingBounce {
+  0%, 60%, 100% { transform: translateY(0);    opacity: 0.4; }
+  30%            { transform: translateY(-6px); opacity: 1;   }
+}
+
+/* ── Spinner ─────────────────────────────────────────────────── */
+.spinner {
+  border: 2px solid rgba(155,40,60,0.2);
+  border-top-color: #9B283C;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Page transition ─────────────────────────────────────────── */
+.page-enter {
+  animation: fadeInPage 0.4s ease-out forwards;
+}
+
+@keyframes fadeInPage {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+/* ── Button pulse ────────────────────────────────────────────── */
+@keyframes buttonPulse {
+  0%, 100% { box-shadow: 0 0 18px rgba(155,40,60,0.38); }
+  50%       { box-shadow: 0 0 34px rgba(155,40,60,0.65), 0 0 60px rgba(155,40,60,0.25); }
+}
+
+.btn-pulse { animation: buttonPulse 2.2s ease-in-out infinite; }
+
+/* ── Notification badge ──────────────────────────────────────── */
+.notification-badge {
+  animation: badgePulse 2s ease-in-out infinite;
+}
+
+@keyframes badgePulse {
+  0%, 100% { transform: scale(1);    }
+  50%       { transform: scale(1.15); }
+}
+
+/* ── Input autofill ──────────────────────────────────────────── */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #FFFFFF inset;
+  -webkit-text-fill-color: #111111;
+  caret-color: #111111;
+}
+
+/* ── Chat avatars ────────────────────────────────────────────── */
+.user-avatar {
+  background: linear-gradient(135deg, #8E1F33, #9B283C);
+  color: white;
+  box-shadow: 0 0 10px rgba(155,40,60,0.35);
+}
+.bot-avatar {
+  background: linear-gradient(135deg, #F2F2F2, #FFFFFF);
+  color: #9B283C;
+  border: 1px solid rgba(155,40,60,0.2);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   DARK MODE — custom classes only (components use dark: Tailwind)
+   ══════════════════════════════════════════════════════════════ */
+
+html.dark { color-scheme: dark; }
+
+html.dark body {
+  background-color: #0D0D0D;
+  color: #F5F5F5;
+}
+
+html.dark .glass {
+  background: rgba(255,255,255,0.05);
+  border-color: rgba(255,255,255,0.09);
+}
+html.dark .glass-strong {
+  background: rgba(20,20,20,0.97);
+  border-color: rgba(255,255,255,0.09);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+}
+
+html.dark .neon-grid {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+}
+
+html.dark .skeleton {
+  background: linear-gradient(90deg, #1E1E1E 25%, #272727 50%, #1E1E1E 75%);
+}
+
+html.dark ::-webkit-scrollbar-track { background: #161616; }
+
+html.dark .bot-avatar {
+  background: #252525;
+  color: #FFB4BE;
+  border: 1px solid rgba(255,255,255,0.1);
+  box-shadow: none;
+}
+
+html.dark input:-webkit-autofill,
+html.dark input:-webkit-autofill:hover,
+html.dark input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #1E1E1E inset;
+  -webkit-text-fill-color: #F5F5F5;
+  caret-color: #F5F5F5;
+}
